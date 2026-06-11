@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
+@import "tailwindcss";
+
+
+@theme {
+  --font-orbitron: 'Orbitron', sans-serif;
+  --font-rajdhani: 'Rajdhani', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+
+  --color-tech-cyan: #00f0ff;
+  --color-stark-blue: #38bdf8;
+  --color-warning-amber: #fbbf24;
+  --color-hud-dark: #0a0c10;
+  --color-hud-darker: #050608;
+
+  --animate-scanline: scanline 6s linear infinite;
+  --animate-hud-flicker: hud-flicker 0.15s infinite;
+  --animate-glow-pulse: glow-pulse 2s ease-in-out infinite alternate;
+  --animate-spin-slow: spin 20s linear infinite;
+  --animate-spin-reverse: spin-reverse 15s linear infinite;
+  --animate-float: float 4s ease-in-out infinite;
+
+  @keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+  @keyframes hud-flicker {
+    0% { opacity: 0.98; }
+    50% { opacity: 1; }
+    100% { opacity: 0.99; }
+  }
+  @keyframes glow-pulse {
+    0% { box-shadow: 0 0 5px rgba(0, 240, 255, 0.2), inset 0 0 5px rgba(0, 240, 255, 0.1); }
+    100% { box-shadow: 0 0 15px rgba(0, 240, 255, 0.6), inset 0 0 10px rgba(0, 240, 255, 0.3); }
+  }
+  @keyframes spin-reverse {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0px); }
+  }
+}
+
+/* Custom utilities & globals */
+html, body, #root {
+  background-color: #0a0c10;
+  color: #e2e8f0;
+  font-family: 'Rajdhani', sans-serif;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Scrollbar Styling for tactical terminal lists */
+.hud-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.hud-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 240, 255, 0.02);
+  border-radius: 2px;
+}
+.hud-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.2);
+  border-radius: 2px;
+}
+.hud-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.5);
+}
+
+/* Tech panel glowing outlines */
+.border-hud {
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.05);
+}
+
+.border-hud-active {
+  border: 1px solid rgba(0, 240, 255, 0.6);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+}
+
+.text-glow-blue {
+  text-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+}
+
+.text-glow-amber {
+  text-shadow: 0 0 8px rgba(251, 191, 36, 0.6);
+}
+
+/* Futuristic Grid Background */
+.hud-grid-bg {
+  background-size: 35px 35px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Subtle CRT scanline scan animation */
+.crt-scanner {
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 1.5px;
+  background: linear-gradient(to bottom, transparent, rgba(0, 240, 255, 0.4), transparent);
+  pointer-events: none;
+  animation: scanline 8s linear infinite;
+  z-index: 10;
+}
+
+/* Iron Man Workshop 3D Armor Bay Mock Blueprint Grids */
+.blueprint-grid {
+  background-size: 15px 15px;
+  background-image: 
+    linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+}
+
+/* Interactive connection lines */
+.radar-circle {
+  border: 1px dashed rgba(0, 240, 255, 0.2);
+  border-radius: 50%;
+}
+
+.hud-panel-flash {
+  animation: panel-flash 0.5s ease-out forwards;
+}
+
+@keyframes panel-flash {
+  0% { opacity: 0; filter: brightness(3); }
+  50% { opacity: 0.5; filter: brightness(2); }
+  100% { opacity: 1; filter: brightness(1); }
+}
