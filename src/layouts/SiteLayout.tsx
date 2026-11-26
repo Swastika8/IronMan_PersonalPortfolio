@@ -52,15 +52,17 @@ export function SiteLayout() {
           ))}
         </nav>
         <div className="header-actions">
-          <Link
+          <a
             className="header-resume"
-            to="/resume"
-            aria-label="View résumé"
-            title="View résumé"
+            href={profile.resume}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="View résumé PDF"
+            title="View résumé PDF"
             onClick={() => setMenu(false)}
           >
             <FileText size={17} />
-          </Link>
+          </a>
           <button
             className="effects-toggle"
             onClick={toggle}

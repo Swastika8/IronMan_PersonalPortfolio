@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, access, readdir, stat } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 const module = await import(
   pathToFileURL(path.resolve('node_modules/.cache/universe-ssr/entry-server.js')).href
 );
@@ -66,6 +67,16 @@ const walk = async (dir) =>
     )
   ).flat();
 const files = await walk('dist');
+const assetManifest = JSON.parse(await readFile('docs/asset-manifest.json', 'utf8'));
+const resumeAsset = assetManifest.shipped.find((asset) => asset.name === 'Original résumé PDF');
+assert(resumeAsset, 'Résumé provenance is recorded');
+const resumePdf = await readFile(path.join('dist', resumeAsset.path.replace(/^public\//, '')));
+assert(resumePdf.subarray(0, 5).toString() === '%PDF-', 'Résumé is a PDF, not an HTML fallback');
+assert.equal(
+  createHash('sha256').update(resumePdf).digest('hex'),
+  resumeAsset.sha256,
+  'Published résumé matches the exact user-selected source PDF',
+);
 // Optional local-only terms let the owner check private context without publishing it.
 let privateTerms = [];
 try {

@@ -3,6 +3,7 @@ export const profile = {
   role: 'Full-stack developer. Full-time learner.',
   motto: 'Turning ideas into products and ambition into skill.',
   penName: 'Annelise Vale',
+  resume: '/assets/resume/swastika-sinha-resume.pdf',
   email: 'swastika.sinha137@gmail.com',
   github: 'https://github.com/Swastika8',
   linkedin: 'https://www.linkedin.com/in/swastika-sinha-b39868306/',

@@ -1,7 +1,19 @@
 {
-  "reviewed": "2026-11-26",
+  "reviewed": "2026-11-27",
   "policy": "Only original portfolio graphics, locally licensed fonts, or explicitly approved supplied assets are shipped. Discovery references below are not reuse permissions.",
   "shipped": [
+    {
+      "name": "Original résumé PDF",
+      "path": "public/assets/resume/swastika-sinha-resume.pdf",
+      "source": "https://github.com/Swastika8/portfolio_website/blob/main/assets/swastika-sinha-resume.pdf",
+      "creator": "Swastika Sinha; existing file from the user's other portfolio",
+      "license": "Republished unchanged at the user's explicit request",
+      "source_git_blob": "1d60d9bed8fdcfad7d1cde6c42c3bd676d5b02af",
+      "sha256": "217317fdfd88d1a08f520737a6a3641ca0024b858ac0093fa2ec8b191a2228a2",
+      "bytes": 179104,
+      "pages": 1,
+      "usage": "Header and homepage résumé links, embedded résumé page, and download"
+    },
     {
       "name": "Stylized Iron Man sculpture",
       "path": "src/three/createIronMan.ts",
@@ -10,7 +22,9 @@
       "usage": "Centered, rotatable armor-bay hero",
       "actual_character_art": true,
       "external_model_used": false,
-      "triangles": 5656
+      "triangles": 27840,
+      "meshes": 163,
+      "materials": "Clear-coated enamel and metallic gold with generated studio reflections"
     },
     {
       "name": "Armor illustration fallback",

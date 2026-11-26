@@ -48,8 +48,8 @@ export const routeMetadata = [
   },
   {
     path: '/resume',
-    title: 'Portfolio Résumé',
-    description: 'A concise, printable résumé drawn from confirmed portfolio details.',
+    title: 'Résumé',
+    description: 'Swastika Sinha’s résumé. View or download the PDF.',
   },
   {
     path: '/credits',

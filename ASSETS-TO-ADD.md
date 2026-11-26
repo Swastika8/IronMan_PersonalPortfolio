@@ -52,7 +52,7 @@ For employer-associated work, first confirm public scope and permission. Never a
 - Actual posters, magazine spreads, and editorial pieces with publication/team credits.
 - Research-club or event images only when role and permission are confirmed.
 - Personal/event photographs are optional. A portrait is not required for the visual identity.
-- A reviewed résumé PDF can be added later; the current `/resume` route prints or saves to PDF.
+- The résumé PDF is now included unchanged from `Swastika8/portfolio_website/assets/swastika-sinha-resume.pdf`, as requested. Its path is `public/assets/resume/swastika-sinha-resume.pdf`; update the manifest hash when deliberately replacing it. `/resume` embeds it and offers open/download controls.
 - A social image can be added later at `public/assets/social-preview.png` (1200 × 630 px). Add absolute Open Graph/X image metadata only after the final deployment origin is known.
 
 ## Music

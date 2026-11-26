@@ -1,105 +1,57 @@
-import { Link } from 'react-router-dom';
-import { Printer, ArrowLeft } from 'lucide-react';
+import { Download, FileText } from 'lucide-react';
+import { PageHeader } from '../components/UI';
 import { profile } from '../data/profile';
-import { projects } from '../data/projects';
 import { useMetadata } from '../hooks/useMetadata';
+
 export default function Resume() {
-  useMetadata(
-    'Portfolio Résumé',
-    'A concise, printable résumé view drawn from confirmed portfolio details.',
-  );
+  useMetadata('Résumé', 'Swastika Sinha’s résumé. View or download the PDF.');
   return (
-    <section className="section resume-page">
-      <div className="resume-controls">
-        <Link className="back-link" to="/contact">
-          <ArrowLeft size={14} />
-          Back to contact
-        </Link>
-        <button className="button button-gold" onClick={() => window.print()}>
-          <Printer size={16} />
-          Print / save PDF
-        </button>
-      </div>
-      <article className="resume-document">
-        <header>
-          <h1>{profile.name}</h1>
-          <p>Information Technology student · Software engineer in progress</p>
-          <div>
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            <span>Pune, India</span>
-            <a href={profile.github}>github.com/Swastika8</a>
-            <a href={profile.linkedin}>LinkedIn</a>
+    <>
+      <PageHeader
+        kicker="EXPERIENCE / PROJECTS / EDUCATION"
+        title={
+          <>
+            A closer look.
+            <br />
+            <em>My résumé.</em>
+          </>
+        }
+        description="My experience, engineering projects, and the foundations I’m building on."
+      />
+      <section className="section compact-top resume-pdf-page" aria-label="Résumé document">
+        <div className="resume-pdf-actions">
+          <a className="button button-gold" href={profile.resume} target="_blank" rel="noreferrer">
+            <FileText size={17} /> Open résumé PDF
+          </a>
+          <a
+            className="button button-outline"
+            href={profile.resume}
+            download="Swastika-Sinha-Resume.pdf"
+          >
+            <Download size={17} /> Download résumé
+          </a>
+        </div>
+        <object
+          className="resume-pdf-frame"
+          data={profile.resume}
+          type="application/pdf"
+          aria-label="Swastika Sinha résumé PDF"
+        >
+          <div className="resume-pdf-fallback">
+            <FileText size={36} />
+            <h2>Your next read.</h2>
+            <p>This browser can open the résumé in a separate tab.</p>
+            <a
+              className="button button-gold"
+              href={profile.resume}
+              target="_blank"
+              rel="noreferrer"
+            >
+              View the résumé PDF
+            </a>
           </div>
-        </header>
-        <section>
-          <h2>Profile</h2>
-          <p>
-            B.Tech Information Technology student interested in software engineering, backend
-            systems, full-stack applications, databases, and cloud. Project work includes
-            interactive visualization, campus knowledge software, data migration, and role-based
-            applications.
-          </p>
-        </section>
-        <section>
-          <h2>Education</h2>
-          <div className="resume-line">
-            <strong>Pimpri Chinchwad College of Engineering, Pune</strong>
-            <span>Expected 2028</span>
-          </div>
-          <p>B.Tech · Information Technology</p>
-        </section>
-        <section>
-          <h2>Experience</h2>
-          <div className="resume-line">
-            <strong>AMNS Khopoli — Internship</strong>
-            <span>June 2026</span>
-          </div>
-          <p>
-            Work on employee-facing web interfaces and a site-access launcher ecosystem. This résumé
-            uses a public summary; employer-confidential code, data, and operational details are
-            excluded.
-          </p>
-        </section>
-        <section>
-          <h2>Selected projects</h2>
-          {projects
-            .filter((p) => p.featured)
-            .map((p) => (
-              <div className="resume-project" key={p.slug}>
-                <div className="resume-line">
-                  <strong>{p.title}</strong>
-                  <span>{p.status}</span>
-                </div>
-                <p>{p.summary}</p>
-                <small>{p.stack.slice(0, 6).join(' · ')}</small>
-                {p.repo && <a href={p.repo}>{p.repo.replace('https://', '')}</a>}
-              </div>
-            ))}
-        </section>
-        <section>
-          <h2>Tools & foundations</h2>
-          <p>
-            Project evidence includes React, TypeScript, JavaScript, Node.js, Express, PostgreSQL,
-            Prisma, Python, pandas, Streamlit, SQLAlchemy, and Three.js. C++ algorithms are
-            represented through coursework. Experience varies by project.
-          </p>
-        </section>
-        <section>
-          <h2>Design & interests</h2>
-          <p>
-            ITSA Design Team selection; involvement in department magazine design. Figma, Canva,
-            visual communication, writing, and Japanese language learning.
-          </p>
-        </section>
-        <footer>
-          Portfolio résumé · October 2026 · Final role wording and individual project contribution
-          notes remain editable.
-        </footer>
-      </article>
-      <p className="resume-help">
-        Use your browser’s print dialog to save this view as a PDF. A separately reviewed résumé
-        file can be added later.
-      </p>
-    </section>
+        </object>
+      </section>
+    </>
   );
 }

@@ -42,9 +42,9 @@ export default function Home() {
               <a href={profile.github} target="_blank" rel="noreferrer">
                 <CodeXml size={16} /> GitHub
               </a>
-              <Link to="/resume">
+              <a href={profile.resume} target="_blank" rel="noreferrer">
                 <FileText size={16} /> Résumé
-              </Link>
+              </a>
             </div>
           </div>
           <IronManStage />

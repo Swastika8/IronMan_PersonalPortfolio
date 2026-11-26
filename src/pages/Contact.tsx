@@ -76,7 +76,7 @@ export default function Contact() {
             <FileText size={22} strokeWidth={1} />
             <span>
               <strong>Résumé</strong>
-              <small>A concise, printable view of my portfolio.</small>
+              <small>My résumé PDF, ready to view or download.</small>
             </span>
             <ArrowUpRight size={20} />
           </Link>

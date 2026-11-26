@@ -161,12 +161,20 @@ describe('portfolio source components (no browser or preview origin)', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Copy is unavailable here.');
     expect(screen.getByRole('status')).not.toHaveTextContent('Email copied.');
   });
-  it('uses a real print action for the résumé', async () => {
-    const user = userEvent.setup();
-    page('/resume');
-    await user.click(screen.getByRole('button', { name: 'Print / save PDF' }));
-    expect(window.print).toHaveBeenCalledOnce();
-    expect(screen.getByRole('heading', { level: 1, name: 'Swastika Sinha' })).toBeInTheDocument();
+  it('uses the original résumé PDF for viewing, embedding, and downloading', () => {
+    const result = page('/resume');
+    const pdf = '/assets/resume/swastika-sinha-resume.pdf';
+    expect(screen.getByRole('link', { name: 'Open résumé PDF' })).toHaveAttribute('href', pdf);
+    expect(screen.getByRole('link', { name: 'View résumé PDF' })).toHaveAttribute('href', pdf);
+    expect(screen.getByRole('link', { name: 'Download résumé' })).toHaveAttribute(
+      'download',
+      'Swastika-Sinha-Resume.pdf',
+    );
+    expect(result.container.querySelector('object[type="application/pdf"]')).toHaveAttribute(
+      'data',
+      pdf,
+    );
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('My résumé.');
   });
   it('falls back if a future approved character asset is missing', () => {
     characterAssets['iron-man'].approved = true;

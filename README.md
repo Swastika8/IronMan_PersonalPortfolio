@@ -32,7 +32,7 @@ npm run preview
 - Skills map and readable list, organized by **Built with / Practiced / Currently learning / Interested in**.
 - Creative work and clearly labeled concept treatments.
 - Writing index, two edited portfolio reflections, and a research-draft entry.
-- Contact links, honest copy-to-clipboard feedback, and a printable résumé with a real print/save-PDF action.
+- Contact links, honest copy-to-clipboard feedback, and the original résumé PDF from Swastika’s other portfolio, with open/download controls and an embedded view.
 - Credits, source context, missing-media fallbacks, reduced-motion support, and a persistent effects toggle.
 - Direct-route static HTML, route-specific metadata, a 404 page, Vercel/Netlify configuration, and optional final-domain sitemap generation.
 
@@ -52,6 +52,12 @@ npm run preview
 Each route has its own page component. Content and display are separate. The visual system uses original SVG/CSS graphics, locally served openly licensed fonts, and a dynamically loaded Three.js scene. The 3D module loads only when the home-page armor display approaches the viewport. It stops rendering when paused, offscreen, or in a hidden tab, and caps pixel ratio at 1.5. No external textures or model downloads are required.
 
 The global effects toggle and operating-system reduced-motion preference disable automatic rotation. Manual rotation remains available. If WebGL2 is unavailable or the graphics context is lost, an original vector illustration keeps the layout complete. All professional information is ordinary HTML outside the scene.
+
+The refined suit uses contoured armor plates, smooth beveled edges, segmented fingers, clear-coated red enamel, and metallic gold. A generated studio environment provides reflections, and a shadowed display platform grounds the figure. It remains an original geometry-built interpretation, not a film-production asset or a scan.
+
+## Résumé PDF
+
+The résumé is copied unchanged from [the existing portfolio source](https://github.com/Swastika8/portfolio_website/blob/main/assets/swastika-sinha-resume.pdf). `profile.resume` points to the local public asset, so visitors do not depend on a GitHub fetch. The source hash and provenance live in `docs/asset-manifest.json`; the content check verifies the exact PDF reaches `dist/`. The site does not rewrite the PDF’s contents.
 
 ## Iron Man source and customization
 
@@ -83,6 +89,6 @@ The test suite covers source components in an isolated DOM, then verifies genera
 - [docs/asset-manifest.json](docs/asset-manifest.json): Pinterest discovery, creator tracing, licensing decisions, and original assets.
 - [DEPLOYMENT.md](DEPLOYMENT.md): Vercel-first instructions, Netlify support, domain metadata, and environment variables.
 
-The site is a complete functional starting point, with explicit placeholders for evidence and media that do not yet exist. Final submitted creative artifacts, approved character illustrations, a reviewed résumé PDF, individual contribution stories, and deployment-domain configuration remain follow-up content work.
+The site is a complete functional starting point, with explicit placeholders for evidence and media that do not yet exist. Final submitted creative artifacts, approved character illustrations, individual contribution stories, and deployment-domain configuration remain follow-up content work.
 
 **Still building. Still learning. Still becoming.**

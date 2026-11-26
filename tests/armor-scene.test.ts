@@ -6,6 +6,8 @@ const graphics = vi.hoisted(() => ({
   dispose: vi.fn(),
   forceContextLoss: vi.fn(),
   setSize: vi.fn(),
+  reflectionDispose: vi.fn(),
+  failEnvironment: false,
 }));
 vi.mock('three', async (importOriginal) => {
   const three = await importOriginal<typeof import('three')>();
@@ -13,12 +15,20 @@ vi.mock('three', async (importOriginal) => {
     ...three,
     WebGLRenderer: class {
       domElement = document.createElement('canvas');
+      shadowMap = { enabled: false, type: 0 };
       render = graphics.render;
       dispose = graphics.dispose;
       forceContextLoss = graphics.forceContextLoss;
       setSize = graphics.setSize;
       setPixelRatio() {}
       setClearColor() {}
+    },
+    PMREMGenerator: class {
+      fromScene() {
+        if (graphics.failEnvironment) throw new Error('Environment allocation failed');
+        return { texture: new three.Texture(), dispose: graphics.reflectionDispose };
+      }
+      dispose() {}
     },
   };
 });
@@ -29,6 +39,7 @@ let nextFrame = 0;
 let hidden = false;
 beforeEach(() => {
   vi.clearAllMocks();
+  graphics.failEnvironment = false;
   frames.clear();
   hidden = false;
   vi.spyOn(document, 'hidden', 'get').mockImplementation(() => hidden);
@@ -62,6 +73,14 @@ afterEach(() => {
 });
 
 describe('scene lifecycle with a substituted GPU renderer', () => {
+  it('releases the renderer if studio-reflection initialization fails', () => {
+    const host = document.createElement('div');
+    graphics.failEnvironment = true;
+    expect(() => createArmorScene(host, vi.fn(), vi.fn())).toThrow('Environment allocation failed');
+    expect(host.childElementCount).toBe(0);
+    expect(graphics.dispose).toHaveBeenCalledOnce();
+    expect(graphics.forceContextLoss).toHaveBeenCalledOnce();
+  });
   it('suspends animation offscreen and in hidden tabs, then disposes the canvas', () => {
     const host = document.createElement('div');
     Object.defineProperty(host, 'clientWidth', { value: 400 });
@@ -89,9 +108,11 @@ describe('scene lifecycle with a substituted GPU renderer', () => {
     scene.setSpinning(false);
     expect(frames.size).toBe(0);
     scene.dispose();
+    scene.dispose();
     expect(host.childElementCount).toBe(0);
     expect(graphics.dispose).toHaveBeenCalledOnce();
     expect(graphics.forceContextLoss).toHaveBeenCalledOnce();
+    expect(graphics.reflectionDispose).toHaveBeenCalledOnce();
     document.dispatchEvent(new Event('visibilitychange'));
     expect(frames.size).toBe(0);
   });
