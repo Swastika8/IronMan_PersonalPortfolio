@@ -1,12 +1,14 @@
 import {
   Box3,
+  BoxGeometry,
   BufferGeometry,
   CylinderGeometry,
   ExtrudeGeometry,
   Float32BufferAttribute,
   Group,
+  IcosahedronGeometry,
   Mesh,
-  MeshPhysicalMaterial,
+  MeshStandardMaterial,
   Shape,
   SphereGeometry,
   TorusGeometry,
@@ -14,8 +16,6 @@ import {
   type Material,
   type Object3D,
 } from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 type Point = readonly [number, number];
 type HullLevel = {
@@ -37,55 +37,49 @@ export function createIronMan(): Group {
   suit.name = 'armor-sculpture';
   root.add(suit);
 
-  const red = new MeshPhysicalMaterial({
+  const red = new MeshStandardMaterial({
     name: 'crimson-enamel',
-    color: 0xa81022,
-    metalness: 0.79,
-    roughness: 0.245,
-    clearcoat: 1,
-    clearcoatRoughness: 0.16,
-    envMapIntensity: 1.15,
+    color: 0xb5162c,
+    metalness: 0.68,
+    roughness: 0.3,
+    flatShading: true,
   });
-  const redLight = new MeshPhysicalMaterial({
+  const redLight = new MeshStandardMaterial({
     name: 'scarlet-plate-edges',
-    color: 0xc6212b,
-    metalness: 0.76,
-    roughness: 0.23,
-    clearcoat: 1,
-    clearcoatRoughness: 0.16,
-    envMapIntensity: 1.15,
+    color: 0xd82a36,
+    metalness: 0.64,
+    roughness: 0.29,
+    flatShading: true,
   });
-  const redDark = new MeshPhysicalMaterial({
+  const redDark = new MeshStandardMaterial({
     name: 'oxblood-under-armor',
     color: 0x5c1020,
-    metalness: 0.8,
-    roughness: 0.3,
-    clearcoat: 0.75,
-    clearcoatRoughness: 0.21,
+    metalness: 0.68,
+    roughness: 0.36,
+    flatShading: true,
   });
-  const gold = new MeshPhysicalMaterial({
+  const gold = new MeshStandardMaterial({
     name: 'brushed-gold',
-    color: 0xd9ad60,
-    metalness: 0.91,
-    roughness: 0.285,
-    clearcoat: 0.4,
-    clearcoatRoughness: 0.24,
-    envMapIntensity: 1.15,
+    color: 0xe2b354,
+    metalness: 0.73,
+    roughness: 0.3,
+    flatShading: true,
   });
-  const goldDark = new MeshPhysicalMaterial({
+  const goldDark = new MeshStandardMaterial({
     name: 'recessed-gold',
-    color: 0x926c38,
-    metalness: 0.89,
-    roughness: 0.33,
-    clearcoat: 0.25,
+    color: 0x9b6b2a,
+    metalness: 0.75,
+    roughness: 0.34,
+    flatShading: true,
   });
-  const graphite = new MeshPhysicalMaterial({
+  const graphite = new MeshStandardMaterial({
     name: 'graphite-joints',
     color: 0x18212c,
-    metalness: 0.76,
-    roughness: 0.38,
+    metalness: 0.7,
+    roughness: 0.43,
+    flatShading: true,
   });
-  const cyan = new MeshPhysicalMaterial({
+  const cyan = new MeshStandardMaterial({
     name: 'cyan-energy',
     color: 0xbdf9ff,
     emissive: 0x40e7ff,
@@ -94,7 +88,7 @@ export function createIronMan(): Group {
     roughness: 0.2,
     toneMapped: false,
   });
-  const whiteCore = new MeshPhysicalMaterial({
+  const whiteCore = new MeshStandardMaterial({
     name: 'reactor-white-core',
     color: 0xe8ffff,
     emissive: 0xb5f8ff,
@@ -108,7 +102,7 @@ export function createIronMan(): Group {
     parent: Object3D,
     name: string,
     geometry: BufferGeometry,
-    material: MeshPhysicalMaterial,
+    material: MeshStandardMaterial,
     x = 0,
     y = 0,
     z = 0,
@@ -136,12 +130,11 @@ export function createIronMan(): Group {
     name: string,
     points: readonly Point[],
     thickness: number,
-    material: MeshPhysicalMaterial,
+    material: MeshStandardMaterial,
     x = 0,
     y = 0,
     z = 0,
     bevel = 0.025,
-    crown = 0,
   ): Mesh {
     const shape = new Shape();
     points.forEach(([px, py], index) => {
@@ -154,59 +147,43 @@ export function createIronMan(): Group {
       bevelEnabled: true,
       bevelThickness: bevel,
       bevelSize: bevel,
-      bevelSegments: 3,
+      bevelSegments: 1,
       curveSegments: 1,
       steps: 1,
     });
     geometry.translate(0, 0, -thickness / 2);
-    if (crown) {
-      geometry.computeBoundingBox();
-      const bounds = geometry.boundingBox!;
-      const center = (bounds.min.x + bounds.max.x) / 2;
-      const radius = (bounds.max.x - bounds.min.x) / 2;
-      const positions = geometry.attributes.position;
-      for (let index = 0; index < positions.count; index += 1) {
-        const u = (positions.getX(index) - center) / radius;
-        positions.setZ(index, positions.getZ(index) + crown * Math.max(0, 1 - u * u));
-      }
-    }
-    // Weld the bevels before recalculating normals so the enamel catches broad,
-    // continuous highlights. UVs are not needed by these untextured materials.
-    geometry.deleteAttribute('normal');
-    geometry.deleteAttribute('uv');
-    const smooth = mergeVertices(geometry);
-    smooth.computeVertexNormals();
-    geometry.dispose();
-    return mesh(parent, name, smooth, material, x, y, z);
+    return mesh(parent, name, geometry, material, x, y, z);
   }
 
-  // Rounded rectangular sections retain hard-surface armor proportions while
-  // giving shoulders, limbs, and boots continuous metal-shell highlights.
+  // Eight-sided cross-sections make the silhouette read as folded armor.
   // Levels run from the bottom to the top and may offset toward the toe/front.
   function hull(
     parent: Object3D,
     name: string,
     levels: readonly HullLevel[],
-    material: MeshPhysicalMaterial,
+    material: MeshStandardMaterial,
   ): Mesh {
     const vertices: number[] = [];
     const indices: number[] = [];
-    const segments = 32;
-    const ring: Point[] = Array.from({ length: segments }, (_, index) => {
-      const angle = (index / segments) * Math.PI * 2;
-      const x = Math.sin(angle);
-      const z = Math.cos(angle);
-      return [Math.sign(x) * Math.abs(x) ** 0.65, Math.sign(z) * Math.abs(z) ** 0.65];
-    });
+    const ring: readonly Point[] = [
+      [-0.7, 1],
+      [0.7, 1],
+      [1, 0.6],
+      [1, -0.6],
+      [0.7, -1],
+      [-0.7, -1],
+      [-1, -0.6],
+      [-1, 0.6],
+    ];
     levels.forEach((level, levelIndex) => {
       ring.forEach(([px, pz]) => {
         vertices.push(px * level.width, level.y, pz * level.depth + (level.z ?? 0));
       });
       if (levelIndex === 0) return;
-      const lower = (levelIndex - 1) * segments;
-      const upper = levelIndex * segments;
-      for (let i = 0; i < segments; i += 1) {
-        const next = (i + 1) % segments;
+      const lower = (levelIndex - 1) * 8;
+      const upper = levelIndex * 8;
+      for (let i = 0; i < 8; i += 1) {
+        const next = (i + 1) % 8;
         indices.push(lower + i, lower + next, upper + next);
         indices.push(lower + i, upper + next, upper + i);
       }
@@ -216,10 +193,10 @@ export function createIronMan(): Group {
     const last = levels[levels.length - 1];
     const upperCenter = vertices.length / 3;
     vertices.push(0, last.y, last.z ?? 0);
-    for (let i = 0; i < segments; i += 1) {
-      const next = (i + 1) % segments;
+    for (let i = 0; i < 8; i += 1) {
+      const next = (i + 1) % 8;
       indices.push(lowerCenter, next, i);
-      const top = (levels.length - 1) * segments;
+      const top = (levels.length - 1) * 8;
       indices.push(upperCenter, top + i, top + next);
     }
     const geometry = new BufferGeometry();
@@ -232,7 +209,7 @@ export function createIronMan(): Group {
   function ellipsoid(
     parent: Object3D,
     name: string,
-    material: MeshPhysicalMaterial,
+    material: MeshStandardMaterial,
     x: number,
     y: number,
     z: number,
@@ -240,7 +217,7 @@ export function createIronMan(): Group {
     sy: number,
     sz: number,
   ): Mesh {
-    const part = mesh(parent, name, new SphereGeometry(1, 24, 16), material, x, y, z);
+    const part = mesh(parent, name, new IcosahedronGeometry(1, 1), material, x, y, z);
     part.scale.set(sx, sy, sz);
     return part;
   }
@@ -250,12 +227,12 @@ export function createIronMan(): Group {
     name: string,
     radius: number,
     length: number,
-    material: MeshPhysicalMaterial,
+    material: MeshStandardMaterial,
     x: number,
     y: number,
     z: number,
     axis: 'x' | 'y' | 'z' = 'y',
-    segments = 24,
+    segments = 12,
   ): Mesh {
     const part = mesh(
       parent,
@@ -274,7 +251,7 @@ export function createIronMan(): Group {
   function box(
     parent: Object3D,
     name: string,
-    material: MeshPhysicalMaterial,
+    material: MeshStandardMaterial,
     width: number,
     height: number,
     depth: number,
@@ -282,21 +259,11 @@ export function createIronMan(): Group {
     y: number,
     z: number,
   ): Mesh {
-    const radius = Math.min(width, height, depth) * 0.18;
-    return mesh(
-      parent,
-      name,
-      new RoundedBoxGeometry(width, height, depth, 2, radius),
-      material,
-      x,
-      y,
-      z,
-    );
+    return mesh(parent, name, new BoxGeometry(width, height, depth), material, x, y, z);
   }
 
   const helmet = group(suit, 'helmet', 0, 5.08);
-  helmet.scale.setScalar(0.94);
-  const helmetShell = mesh(helmet, 'red-cranial-shell', new SphereGeometry(1, 40, 24), red);
+  const helmetShell = mesh(helmet, 'red-cranial-shell', new SphereGeometry(1, 10, 7), red);
   helmetShell.scale.set(0.355, 0.414, 0.335);
   plate(
     helmet,
@@ -517,7 +484,6 @@ export function createIronMan(): Group {
       4.13,
       0.351,
       0.033,
-      0.045,
     );
     plate(
       torso,
@@ -612,7 +578,6 @@ export function createIronMan(): Group {
       3.78 - index * 0.225,
       0.304 - index * 0.017,
       0.021,
-      0.025,
     );
   }
 
@@ -789,7 +754,6 @@ export function createIronMan(): Group {
       0,
       0.122,
       0.037,
-      0.04,
     );
     plate(
       arm,
@@ -921,48 +885,31 @@ export function createIronMan(): Group {
     );
     cylinder(hand, `${prefix}-palm-repulsor`, 0.059, 0.021, cyan, 0, -0.083, 0.151, 'z', 16);
     for (let finger = 0; finger < 4; finger += 1) {
-      const digit = group(
+      const knuckle = box(
         hand,
         `${prefix}-finger-${finger + 1}`,
+        red,
+        0.061,
+        0.151,
+        0.132,
         (finger - 1.5) * 0.076,
-        -0.213,
-        0.025,
+        -0.258,
+        0.021,
       );
-      const length = [0.92, 1, 0.96, 0.8][finger];
-      digit.rotation.x = -0.16;
-      for (let segment = 0; segment < 3; segment += 1) {
-        box(
-          digit,
-          `${prefix}-finger-${finger + 1}-plate-${segment + 1}`,
-          red,
-          0.06 - segment * 0.004,
-          0.065 * length,
-          0.095 - segment * 0.012,
-          0,
-          -(0.035 + segment * 0.077) * length,
-          segment * 0.013,
-        );
-        if (segment < 2) {
-          cylinder(
-            digit,
-            `${prefix}-finger-${finger + 1}-hinge-${segment + 1}`,
-            0.026,
-            0.049,
-            graphite,
-            0,
-            -(0.075 + segment * 0.077) * length,
-            segment * 0.013,
-            'x',
-            12,
-          );
-        }
-      }
+      knuckle.rotation.x = -0.1;
     }
-    const thumb = group(hand, `${prefix}-thumb`, -side * 0.183, -0.11, 0.028);
+    const thumb = box(
+      hand,
+      `${prefix}-thumb`,
+      red,
+      0.102,
+      0.193,
+      0.133,
+      -side * 0.183,
+      -0.11,
+      0.028,
+    );
     thumb.rotation.z = -side * 0.43;
-    box(thumb, `${prefix}-thumb-proximal`, red, 0.092, 0.105, 0.12, 0, 0, 0);
-    cylinder(thumb, `${prefix}-thumb-hinge`, 0.034, 0.076, graphite, 0, -0.067, 0, 'x', 12);
-    box(thumb, `${prefix}-thumb-tip`, redLight, 0.077, 0.086, 0.102, 0, -0.116, 0.018);
     const backHand = plate(
       hand,
       `${prefix}-backhand-inlay`,

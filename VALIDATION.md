@@ -6,7 +6,8 @@
 - ESLint with zero warnings required.
 - Vite production client build and server-side static generation.
 - 22 prerendered routes plus a useful 404 page.
-- 22 isolated tests: the original portfolio checks (now verifying the actual résumé PDF links) plus armor rotation, keyboard/reset/blueprint controls, motion-preference updates, drag pause, WebGL fallback, context loss, geometry bounds, resource disposal, environment-allocation failure, and animation suspension for hidden/offscreen views. Scene lifecycle tests substitute the GPU renderer; geometry tests use real Three.js objects on the CPU.
+- 21 isolated tests: the original portfolio checks (now verifying the actual résumé PDF links) plus armor rotation, keyboard/reset/blueprint controls, motion-preference updates, drag pause, WebGL fallback, context loss, geometry bounds, resource disposal, and animation suspension for hidden/offscreen views. Scene lifecycle tests substitute the GPU renderer; geometry tests use real Three.js objects on the CPU.
+- The armor geometry, materials, lighting, and scene implementation were restored exactly from `b3bc8f1` at the user's request. The original résumé PDF integration remains in place.
 - Content/output checks: 276 internal route links, linked local assets, route headings and main landmarks, unique slugs, status/contribution/limitation fields, skill evidence targets, public-bundle privacy patterns, and absence of source maps. Private denylist terms and content-review notes stay local and are excluded from Git.
 - Résumé PDF: one page, copied unchanged from the user's `portfolio_website` source. The Git blob identifier and SHA-256 match. The page was rendered locally with Poppler and visually inspected; the production copy is checked against the recorded SHA-256. The PDF's authored claims were not independently revalidated.
 - Original-vault inventory: 431 files, 429 Markdown documents, no supplied media. A local SHA-256 fingerprint inventory is kept in ignored `docs/vault-audit.json`.
@@ -14,7 +15,7 @@
 
 ## Measured build output
 
-The initial client JavaScript is approximately 369 KB raw / 115 KB gzip. The dynamically loaded armor/Three.js chunk is approximately 592 KB raw / 150 KB gzip; Vite reports a size warning for this optional chunk. CSS is approximately 83 KB raw / 18 KB gzip. Local font files total approximately 161 KB. The original résumé PDF is 179,104 bytes. The refined suit uses 163 meshes and 27,840 triangles, with a generated studio environment and no external textures or model downloads. These are file-size and geometry measurements, not Lighthouse, frame-rate, or Core Web Vitals scores.
+The initial client JavaScript is approximately 369 KB raw / 115 KB gzip. The dynamically loaded armor/Three.js chunk is approximately 579 KB raw / 147 KB gzip; Vite reports a size warning for this optional chunk. CSS is approximately 83 KB raw / 18 KB gzip. Local font files total approximately 161 KB. The original résumé PDF is 179,104 bytes. The restored suit uses 127 meshes and 5,656 triangles, with no external textures or model downloads. These are file-size and geometry measurements, not Lighthouse, frame-rate, or Core Web Vitals scores.
 
 ## Verification boundary
 

@@ -22,9 +22,10 @@
       "usage": "Centered, rotatable armor-bay hero",
       "actual_character_art": true,
       "external_model_used": false,
-      "triangles": 27840,
-      "meshes": 163,
-      "materials": "Clear-coated enamel and metallic gold with generated studio reflections"
+      "triangles": 5656,
+      "meshes": 127,
+      "materials": "Original faceted red-and-gold standard materials",
+      "restored_from_commit": "b3bc8f1"
     },
     {
       "name": "Armor illustration fallback",

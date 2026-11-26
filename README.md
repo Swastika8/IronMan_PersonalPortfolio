@@ -53,7 +53,7 @@ Each route has its own page component. Content and display are separate. The vis
 
 The global effects toggle and operating-system reduced-motion preference disable automatic rotation. Manual rotation remains available. If WebGL2 is unavailable or the graphics context is lost, an original vector illustration keeps the layout complete. All professional information is ordinary HTML outside the scene.
 
-The refined suit uses contoured armor plates, smooth beveled edges, segmented fingers, clear-coated red enamel, and metallic gold. A generated studio environment provides reflections, and a shadowed display platform grounds the figure. It remains an original geometry-built interpretation, not a film-production asset or a scan.
+The suit uses the original faceted red-and-gold geometry and lighting from the first armor-bay version. Its model, materials, and scene match commit `b3bc8f1` exactly.
 
 ## Résumé PDF
 

@@ -8,16 +8,12 @@ import {
   Mesh,
   MeshStandardMaterial,
   PerspectiveCamera,
-  PCFSoftShadowMap,
-  PMREMGenerator,
   PointLight,
   Scene,
   SRGBColorSpace,
   TorusGeometry,
   WebGLRenderer,
-  type WebGLRenderTarget,
 } from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { createIronMan, disposeObject } from './createIronMan';
 
 export interface ArmorScene {
@@ -42,55 +38,24 @@ export function createArmorScene(
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = PCFSoftShadowMap;
+  renderer.toneMappingExposure = 1.35;
   renderer.setClearColor(0x000000, 0);
   const canvas = renderer.domElement;
   canvas.setAttribute('aria-hidden', 'true');
   host.appendChild(canvas);
 
   const scene = new Scene();
-  // Generated studio reflections: no HDR file, network request, or external texture.
-  const studio = new RoomEnvironment();
-  const pmrem = new PMREMGenerator(renderer);
-  let reflectionMap: WebGLRenderTarget;
-  try {
-    reflectionMap = pmrem.fromScene(studio, 0.06);
-  } catch (error) {
-    // A driver may reject environment-map allocation even after accepting a
-    // WebGL context. Release it before the React view switches to its poster.
-    renderer.dispose();
-    renderer.forceContextLoss();
-    canvas.remove();
-    throw error;
-  } finally {
-    studio.dispose();
-    pmrem.dispose();
-  }
-  scene.environment = reflectionMap.texture;
-  scene.environmentIntensity = 0.9;
   const camera = new PerspectiveCamera(32, 1, 0.1, 60);
   camera.position.set(0, 3.1, 11.8);
   camera.lookAt(0, 2.75, 0);
-  scene.add(new HemisphereLight(0xcbeeff, 0x382329, 1.2));
-  const key = new DirectionalLight(0xffeedb, 3.5);
+  scene.add(new HemisphereLight(0xcbeeff, 0x382329, 2.7));
+  const key = new DirectionalLight(0xffeedb, 5);
   key.position.set(3, 6, 5);
-  key.target.position.set(0, 2.5, 0);
-  key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
-  key.shadow.camera.near = 0.5;
-  key.shadow.camera.far = 20;
-  key.shadow.camera.left = key.shadow.camera.bottom = -4;
-  key.shadow.camera.right = key.shadow.camera.top = 4;
-  key.shadow.normalBias = 0.025;
-  key.shadow.bias = -0.0001;
-  scene.add(key.target);
   scene.add(key);
-  const fill = new DirectionalLight(0x91eaff, 1.6);
+  const fill = new DirectionalLight(0x91eaff, 3.3);
   fill.position.set(-4, 3, 1);
   scene.add(fill);
-  const rim = new DirectionalLight(0xffb79c, 3);
+  const rim = new DirectionalLight(0xff584b, 5);
   rim.position.set(1, 4, -4);
   scene.add(rim);
   const coreLight = new PointLight(0x64efff, 1.5, 3);
@@ -106,7 +71,6 @@ export function createArmorScene(
     new MeshStandardMaterial({ color: 0x111c25, metalness: 0.65, roughness: 0.3 }),
   );
   base.position.y = -0.1;
-  base.receiveShadow = true;
   platform.add(base);
   for (const radius of [1.22, 1.42]) {
     const ring = new Mesh(
@@ -247,7 +211,6 @@ export function createArmorScene(
       draw();
     },
     dispose() {
-      if (disposed) return;
       disposed = true;
       stop();
       resizeObserver.disconnect();
@@ -260,8 +223,6 @@ export function createArmorScene(
       canvas.removeEventListener('pointerleave', leave);
       canvas.removeEventListener('webglcontextlost', contextLost);
       disposeObject(scene);
-      key.shadow.dispose();
-      reflectionMap.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
       canvas.remove();
