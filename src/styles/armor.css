@@ -1,0 +1,728 @@
+/* The armor-bay theme extends the existing portfolio routes and content system. */
+:root {
+  background: #080e16;
+  --bg: #080e16;
+  --surface: #101925;
+  --surface2: #18232e;
+  --text: #edf0f0;
+  --muted: #b0bbc6;
+  --quiet: #8e9daa;
+  --line: #9cc9dd24;
+  --gold: #edc483;
+  --cyan: #85dfeb;
+  --red: #ec7e73;
+  color: var(--text);
+}
+.site-header {
+  max-width: none;
+  height: 88px;
+  background: #0a111a;
+  padding-inline: 4%;
+  border-bottom-color: #8ac4d927;
+}
+.brand .brand-reactor {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 35px;
+  width: 35px;
+  height: 35px;
+  border: 1px solid var(--cyan);
+  outline: 1px solid #85dfeb33;
+  outline-offset: 4px;
+  border-radius: 50%;
+  box-shadow: 0 0 20px #64d5f025;
+}
+.brand-reactor::before {
+  content: '';
+  width: 25px;
+  height: 25px;
+  border: 2px dashed #85dfeb99;
+  border-radius: 50%;
+}
+.brand-reactor i {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #d6fbff;
+  clip-path: polygon(0 10%, 100% 10%, 50% 100%);
+}
+.brand > span:not(.brand-reactor) {
+  font-size: 0.875rem;
+  letter-spacing: 2px;
+}
+.brand > span > span {
+  color: #9faebc;
+  font-size: 0.625rem;
+}
+.navigation {
+  color: #bcc6ce;
+  gap: clamp(16px, 2vw, 29px);
+}
+.navigation a.active,
+.navigation a:hover {
+  color: var(--cyan);
+}
+.navigation a.active::after {
+  width: 100%;
+  height: 1px;
+  background: var(--cyan);
+  border-radius: 0;
+}
+.effects-toggle {
+  color: var(--cyan);
+}
+.header-contact {
+  color: var(--gold);
+  border-color: #edc48366;
+}
+.web-companion {
+  top: 85px;
+  right: 5%;
+}
+.armor-bay {
+  isolation: isolate;
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at 52% 38%, #16638227, transparent 43%),
+    radial-gradient(ellipse at 18% 75%, #c82a2413, transparent 45%),
+    linear-gradient(135deg, #0b121c, #080e16 65%);
+}
+.armor-bay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image:
+    linear-gradient(#57839827 1px, transparent 1px),
+    linear-gradient(90deg, #57839827 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 52% 50%, black, transparent 75%);
+}
+.bay-topline,
+.bay-baseline {
+  max-width: 1640px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 4%;
+  color: #92a7b7;
+  font: 0.75rem/1.6 var(--mono);
+  letter-spacing: 1.5px;
+}
+.bay-topline > span:first-child {
+  color: var(--cyan);
+}
+.bay-layout {
+  max-width: 1640px;
+  margin: auto;
+  padding: 6px 4% 15px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 0.75fr);
+  gap: 12px;
+  align-items: center;
+}
+.bay-intro {
+  position: relative;
+  z-index: 2;
+  padding-block: 35px;
+}
+.bay-intro .eyebrow {
+  color: var(--gold);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+}
+.bay-intro h1 {
+  font-size: clamp(2.75rem, 4.8vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.06em;
+  font-weight: 700;
+  margin: 0 0 20px;
+}
+.bay-intro h1 > span {
+  display: block;
+  color: var(--gold);
+}
+.bay-role {
+  max-width: 285px;
+  color: #cbd5de;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+.bay-manifesto {
+  font-size: clamp(1.45rem, 2.5vw, 2.15rem);
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  margin-bottom: 16px;
+}
+.bay-manifesto em {
+  font-size: 1.25em;
+  color: #edf0f0;
+}
+.bay-description {
+  max-width: 290px;
+  color: #9cabb9;
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+.button-armor {
+  color: #fff6e8;
+  background: #a92d32;
+  border: 1px solid #e55a53;
+  box-shadow:
+    inset 0 1px #ffffff14,
+    0 6px 24px #9e1f2629;
+  border-radius: 2px 10px 2px 2px;
+  padding: 14px 27px;
+  font-weight: 600;
+}
+.button-armor:hover {
+  background: #be363b;
+  box-shadow: 0 7px 30px #ce383733;
+}
+.bay-quick-links {
+  display: flex;
+  gap: 24px;
+  margin-top: 24px;
+  font-size: 0.875rem;
+  color: #b5c4d0;
+}
+.bay-quick-links a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bay-quick-links a:hover {
+  color: var(--cyan);
+}
+.bay-notes {
+  padding-left: clamp(10px, 2vw, 30px);
+}
+.bay-note-label {
+  display: block;
+  font: 0.75rem/1.6 var(--mono);
+  color: var(--cyan);
+  letter-spacing: 1.3px;
+  margin-bottom: 20px;
+}
+.bay-origin-note {
+  border-left: 1px solid #86deea3d;
+  padding-left: 20px;
+  margin-bottom: 40px;
+}
+.bay-origin-note h2 {
+  font-size: clamp(1.45rem, 2.2vw, 2.15rem);
+  line-height: 1.2;
+  letter-spacing: -0.7px;
+  margin-bottom: 19px;
+}
+.bay-origin-note h2 em {
+  font-size: 1.25em;
+}
+.bay-origin-note p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #a5b4c2;
+  max-width: 255px;
+  margin-bottom: 14px;
+}
+.bay-origin-note a {
+  font-size: 0.875rem;
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-color: #edc48355;
+}
+.bay-destinations {
+  display: grid;
+  gap: 12px;
+}
+.bay-destinations a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 15px;
+  padding: 17px 16px;
+  border: 1px solid #a0cae027;
+  background: linear-gradient(110deg, #1e304045, #0e1a2440);
+  border-left: 2px solid #7193a5;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.bay-destinations a:hover {
+  border-color: #85dfeb99;
+  background: #21344370;
+}
+.bay-destinations a:nth-child(2) {
+  border-left-color: #d6ab64;
+}
+.bay-destinations a:nth-child(3) {
+  border-left-color: #c65a53;
+}
+.bay-destinations span {
+  font: 0.6875rem/1.6 var(--mono);
+  letter-spacing: 1px;
+  color: #8ea6b8;
+}
+.bay-destinations strong {
+  font-size: 1rem;
+  font-weight: 500;
+}
+.bay-destinations svg {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  color: var(--cyan);
+}
+.bay-baseline {
+  border-top: 1px solid #97bed51c;
+  padding-block: 20px;
+  flex-wrap: wrap;
+  letter-spacing: 0.8px;
+}
+.bay-baseline b {
+  color: #ce5b54;
+  font-weight: 400;
+  padding-inline: 10px;
+}
+.bay-baseline a {
+  color: var(--gold);
+}
+.iron-stage {
+  position: relative;
+  min-width: 0;
+  height: 685px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  isolation: isolate;
+}
+.armor-stage-tag {
+  position: absolute;
+  top: 20px;
+  font: 0.6875rem/1.6 var(--mono);
+  color: #839eaf;
+  letter-spacing: 3px;
+}
+.armor-viewport {
+  position: absolute;
+  inset: 13px -8% 74px;
+  border-radius: 45%;
+}
+.armor-viewport:focus-visible {
+  outline: 1px dashed var(--cyan);
+  outline-offset: -15px;
+}
+.armor-canvas {
+  position: absolute;
+  inset: 0;
+}
+.armor-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+.armor-canvas canvas:active {
+  cursor: grabbing;
+}
+.armor-poster {
+  display: block;
+  height: 100%;
+  width: 100%;
+  filter: drop-shadow(0 10px 25px #0008);
+}
+.armor-halo {
+  position: absolute;
+  z-index: -1;
+  top: 12%;
+  width: 115%;
+  max-width: 550px;
+  aspect-ratio: 1;
+  border: 1px solid #85dfeb16;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.armor-halo::before,
+.armor-halo::after,
+.armor-halo span {
+  content: '';
+  position: absolute;
+  border: 1px solid #85dfeb1f;
+  border-radius: 50%;
+  inset: 7%;
+}
+.armor-halo::after {
+  inset: 2%;
+  border-style: dashed;
+  border-color: #e5b97629;
+}
+.armor-halo span:first-child {
+  inset: 22%;
+}
+.armor-halo span:nth-child(2) {
+  inset: -5% 48%;
+  border-color: #85dfeb17;
+  border-radius: 0;
+  border-top: 0;
+  border-bottom: 0;
+}
+.armor-halo i {
+  position: absolute;
+  top: 50%;
+  left: -9%;
+  right: -9%;
+  height: 1px;
+  background: #85dfeb1c;
+}
+.armor-side-label {
+  position: absolute;
+  top: 45%;
+  right: -4%;
+  writing-mode: vertical-rl;
+  font: 0.625rem/1.6 var(--mono);
+  letter-spacing: 2px;
+  color: #6e8a9b;
+  pointer-events: none;
+}
+.armor-controls {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 5px;
+  border: 1px solid #80b3ce35;
+  background: #0e1c29ee;
+  border-radius: 5px;
+  position: relative;
+  z-index: 1;
+}
+.armor-controls button {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  min-width: 38px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: none;
+  color: #c7d5e0;
+  font-size: 0.875rem;
+}
+.armor-controls button:not(:disabled):hover {
+  background: #243c4e;
+  color: #e0fbff;
+}
+.armor-controls button[aria-pressed='true'] {
+  color: var(--cyan);
+  background: #32677b26;
+  border-color: #85dfeb33;
+}
+.armor-controls button:disabled {
+  opacity: 0.5;
+}
+.armor-control-divider {
+  width: 1px;
+  height: 20px;
+  background: #a1c7dc24;
+  margin-inline: 2px;
+}
+.armor-help {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #95aaba;
+  line-height: 1.5;
+  min-height: 36px;
+  margin: 13px 0 0;
+  padding-inline: 5px;
+}
+.intro-strip {
+  background: #111923;
+  border-color: var(--line);
+}
+.intro-strip .eyebrow {
+  color: #a7b9c7;
+  font-size: 0.75rem;
+  max-width: 250px;
+}
+.section-heading .eyebrow,
+.page-header .eyebrow,
+.identity-workshop .eyebrow {
+  color: var(--cyan);
+  font-size: 0.75rem;
+}
+.project-card:hover .project-info h3 {
+  color: var(--cyan);
+}
+.identity-workshop {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 70px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+.identity-workshop h2 {
+  font-size: clamp(2.2rem, 3.4vw, 3.5rem);
+  line-height: 1.2;
+  letter-spacing: -1.8px;
+}
+.identity-workshop > div > p:not(.eyebrow) {
+  max-width: 370px;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.workshop-companion-home {
+  position: relative;
+  height: 230px;
+  width: 230px;
+}
+.workshop-companion-home .hero-companion {
+  position: absolute;
+  width: 180px;
+  bottom: 10px;
+  right: auto;
+  left: 0;
+  top: auto;
+}
+.workshop-companion-home .bot-speech {
+  left: 0;
+  right: auto;
+  top: 0;
+  width: 230px;
+  max-width: 80vw;
+  white-space: normal;
+  z-index: 3;
+}
+.site-footer {
+  background: #0b131d;
+}
+.page-header {
+  background: radial-gradient(ellipse at 85% 50%, #aa322717, transparent 40%);
+}
+@media (min-width: 1640px) {
+  .bay-layout,
+  .bay-topline,
+  .bay-baseline {
+    padding-inline: 65px;
+  }
+}
+@media (max-width: 1180px) {
+  .bay-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 12px 30px;
+    padding-inline: 6%;
+  }
+  .bay-intro h1 {
+    font-size: clamp(3.4rem, 6.7vw, 5.3rem);
+  }
+  .bay-notes {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 40px;
+    padding: 15px 0 30px;
+  }
+  .bay-origin-note {
+    margin: 0;
+  }
+  .bay-origin-note h2 br {
+    display: none;
+  }
+  .bay-origin-note p {
+    max-width: 400px;
+  }
+  .bay-destinations {
+    align-content: start;
+  }
+  .bay-destinations a {
+    padding: 10px 16px;
+  }
+  .iron-stage {
+    height: 640px;
+  }
+  .bay-topline,
+  .bay-baseline {
+    padding-inline: 6%;
+  }
+}
+@media (max-width: 760px) {
+  .site-header {
+    height: 80px;
+    padding-inline: 6%;
+  }
+  .web-companion {
+    top: 77px;
+  }
+  .navigation.is-open {
+    background: #0c1724;
+    border-color: var(--line);
+  }
+  .bay-topline {
+    padding-top: 24px;
+    font-size: 0.625rem;
+    letter-spacing: 1px;
+    gap: 20px;
+  }
+  .bay-topline span:last-child {
+    text-align: right;
+  }
+  .bay-layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-top: 15px;
+  }
+  .bay-intro {
+    padding: 5px 0 15px;
+  }
+  .bay-intro .eyebrow {
+    font-size: 0.6875rem;
+    margin-bottom: 18px;
+  }
+  .bay-intro h1 {
+    font-size: clamp(3.2rem, 12vw, 5.5rem);
+    line-height: 0.98;
+    margin-bottom: 18px;
+  }
+  .bay-intro h1 > span {
+    display: block;
+    padding-left: 0;
+  }
+  .bay-role {
+    max-width: none;
+    margin-bottom: 22px;
+    font-size: 0.875rem;
+  }
+  .bay-manifesto {
+    font-size: 1.65rem;
+    margin-bottom: 12px;
+  }
+  .bay-manifesto br {
+    display: none;
+  }
+  .bay-description {
+    max-width: 390px;
+    margin-bottom: 22px;
+  }
+  .bay-quick-links {
+    display: inline-flex;
+    margin: 0 0 0 20px;
+    vertical-align: middle;
+    gap: 14px;
+  }
+  .bay-quick-links svg {
+    display: none;
+  }
+  .button-armor {
+    font-size: 0.875rem;
+    padding-inline: 20px;
+  }
+  .iron-stage {
+    height: 620px;
+    width: 100%;
+    max-width: 500px;
+    margin-inline: auto;
+  }
+  .armor-viewport {
+    inset-inline: -3%;
+  }
+  .armor-stage-tag {
+    top: 16px;
+  }
+  .armor-halo {
+    width: 98%;
+    top: 17%;
+  }
+  .armor-side-label {
+    right: 0;
+  }
+  .bay-notes {
+    grid-column: auto;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 15px;
+  }
+  .bay-note-label {
+    margin-bottom: 12px;
+  }
+  .bay-origin-note h2 {
+    font-size: 1.9rem;
+  }
+  .bay-origin-note p {
+    max-width: 500px;
+  }
+  .bay-destinations a {
+    padding: 15px 17px;
+  }
+  .bay-baseline {
+    font-size: 0.6875rem;
+    gap: 14px 24px;
+  }
+  .bay-baseline > span:last-child {
+    display: none;
+  }
+  .intro-strip .eyebrow {
+    max-width: none;
+    font-size: 0.6875rem;
+  }
+  .identity-workshop {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .identity-workshop .identity-orbit {
+    max-width: 500px;
+    margin-top: 20px;
+  }
+  .workshop-companion-home {
+    height: 185px;
+  }
+}
+@media (max-width: 400px) {
+  .bay-intro h1 > span {
+    display: block;
+    padding-left: 0;
+  }
+  .bay-intro h1 {
+    font-size: 3.8rem;
+  }
+  .bay-quick-links {
+    display: flex;
+    margin: 20px 0 0;
+    gap: 25px;
+  }
+  .bay-quick-links svg {
+    display: block;
+  }
+  .iron-stage {
+    height: 550px;
+  }
+  .armor-controls button {
+    padding-inline: 8px;
+  }
+  .armor-controls {
+    gap: 1px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .armor-bay *,
+  .armor-bay *::before,
+  .armor-bay *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  .armor-bay,
+  .iron-stage {
+    display: none;
+  }
+}

@@ -1,0 +1,7 @@
+node_modules
+dist
+qa
+docs/research
+docs/github-repositories.json
+public/assets/fonts
+package-lock.json

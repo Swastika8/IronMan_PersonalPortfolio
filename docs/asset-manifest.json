@@ -1,0 +1,132 @@
+{
+  "reviewed": "2026-11-26",
+  "policy": "Only original portfolio graphics, locally licensed fonts, or explicitly approved supplied assets are shipped. Discovery references below are not reuse permissions.",
+  "shipped": [
+    {
+      "name": "Stylized Iron Man sculpture",
+      "path": "src/three/createIronMan.ts",
+      "creator": "Original procedural geometry created for this portfolio",
+      "license": "Original fan-art implementation; Iron Man character belongs to Marvel. No claim of official affiliation or rights to the character.",
+      "usage": "Centered, rotatable armor-bay hero",
+      "actual_character_art": true,
+      "external_model_used": false,
+      "triangles": 5656
+    },
+    {
+      "name": "Armor illustration fallback",
+      "path": "src/components/ArmorPoster.tsx",
+      "creator": "Original vector fan-art implementation for this portfolio",
+      "license": "Original implementation; underlying character belongs to Marvel",
+      "usage": "Before 3D loads or when WebGL is unavailable",
+      "actual_character_art": true
+    },
+    {
+      "name": "Workshop companion",
+      "path": "src/components/Companions.tsx",
+      "creator": "Original code-based portfolio graphic",
+      "license": "Original implementation for this project",
+      "usage": "Homepage identity-section companion",
+      "actual_character_art": false
+    },
+    {
+      "name": "Hanging web companion",
+      "path": "src/components/Companions.tsx",
+      "creator": "Original code-based portfolio graphic",
+      "license": "Original implementation for this project",
+      "usage": "Navbar companion",
+      "actual_character_art": false
+    },
+    {
+      "name": "Orbit, project, and influence schematics",
+      "path": "src/components/",
+      "creator": "Original code-based portfolio graphics",
+      "license": "Original implementation for this project",
+      "usage": "Conceptual diagrams, never actual project screenshots"
+    },
+    {
+      "name": "DM Sans",
+      "source": "https://github.com/google/fonts/tree/main/ofl/dmsans",
+      "license": "SIL Open Font License 1.1",
+      "license_file": "public/assets/fonts/dmsans-LICENSE.txt"
+    },
+    {
+      "name": "Instrument Serif",
+      "source": "https://github.com/google/fonts/tree/main/ofl/instrumentserif",
+      "license": "SIL Open Font License 1.1",
+      "license_file": "public/assets/fonts/instrumentserif-LICENSE.txt"
+    }
+  ],
+  "discovery_only": [
+    {
+      "character": "Iron Man",
+      "pin": "https://in.pinterest.com/pin/630222541608619393/",
+      "creator_as_identified": "titan-415, attributed in pin title",
+      "original_candidate": "https://www.deviantart.com/titan-415",
+      "trace_result": "Pin fetch was forbidden. No original artwork page or reusable license verified.",
+      "approved": false,
+      "used": false
+    },
+    {
+      "character": "Iron Man",
+      "pin": "https://uk.pinterest.com/pin/776800635762445271/",
+      "creator_as_identified": null,
+      "trace_result": "Flying-chibi reference identified in search. Original creator and reuse permission unverified.",
+      "approved": false,
+      "used": false
+    },
+    {
+      "character": "Spider-Man",
+      "pin": "https://ca.pinterest.com/pin/357895501636995906/",
+      "creator_as_identified": "Licensed merchandise reference; artwork creator not established",
+      "trace_result": "Merchandise licensing does not establish permission to republish the artwork on this site. Pin inaccessible.",
+      "approved": false,
+      "used": false
+    },
+    {
+      "character": "Spider-Man",
+      "pin": "https://in.pinterest.com/pin/833588212310036004/",
+      "creator_as_identified": null,
+      "trace_result": "Hanging-pose reference only; no verified reusable license.",
+      "approved": false,
+      "used": false
+    },
+    {
+      "character": "Deku / Bakugo",
+      "pin": "https://www.pinterest.com/pin/659566307962873053/",
+      "creator_as_identified": "Deku Yasha is shown as a Pinterest profile; original artist unconfirmed",
+      "trace_result": "Pin opened. No original-artist link or reuse terms were present in the accessible page.",
+      "approved": false,
+      "used": false
+    },
+    {
+      "character": "All Might",
+      "pin": "https://in.pinterest.com/pin/1139410774477634270/",
+      "creator_as_identified": "Felicia Wendt is named as pinner; artist unconfirmed",
+      "trace_result": "Inspiration only. No reusable license verified.",
+      "approved": false,
+      "used": false
+    },
+    {
+      "character": "All Might / Deku / Bakugo",
+      "original_candidate": "https://qien.artstation.com/projects/lVw4WG",
+      "creator_as_identified": "Qi En Teo",
+      "trace_result": "Original artist portfolio opened; describes illustrations turned into merchandise. Not proven to be the source of the pins above. No public website-reuse license found.",
+      "approved": false,
+      "used": false
+    },
+    {
+      "character": "Gojo",
+      "pin": "https://co.pinterest.com/pin/36169603252283059/",
+      "creator_as_identified": "march_jjt, attributed in pin title",
+      "trace_result": "Pin fetch was forbidden. Original publication and permission unverified.",
+      "approved": false,
+      "used": false
+    }
+  ],
+  "audio": {
+    "included": false,
+    "autoplay": false,
+    "reference_link": "https://www.tameimpala.com/",
+    "license_note": "No music is downloaded or distributed."
+  }
+}
